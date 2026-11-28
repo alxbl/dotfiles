@@ -1,6 +1,6 @@
 ---
 name: loop-contribute
-description: Agent-loop contributor role. Implements a planned GitHub issue and opens a PR, or fixes review findings on its PR. Invoke as /loop-contribute <issue>.
+description: Agent-loop contributor role. Implements a planned Forgejo issue and opens a PR, or fixes review findings on its PR. Invoke as /loop-contribute <issue>.
 argument-hint: <issue-number>
 disable-model-invocation: true
 ---
@@ -30,7 +30,7 @@ The issue's label picks the mode: `agent:planned` → **Implement**, `agent:chan
 4. Implement and test inside the worktree.
 5. Run every `validate` command and the relevant tests against the worktree by path, from the repo root (`validate` entries name `.worktrees/<branch>/...`; you cannot `cd`). All must pass. A failure caused outside the item's scope → block, after confirming the worktree is on the current `origin/<base>`.
 6. Commit using the repo's convention, then `git push -u origin <branch>`.
-7. Write the PR body to `D/pr-body.md` in the protocol's PR body format, then open the PR: `gh pr create --base <base> --head <branch> --title "<conventional title>" --body-file D/pr-body.md`. Never pass the body inline.
+7. Write the PR body to `D/pr-body.md` in the protocol's PR body format, then open the PR: `fgj pr create --base <base> --head <branch> --title "<conventional title>" --body-file D/pr-body.md`. Never pass the body inline.
 8. Write the PR number to `D/pr`.
 9. Move `agent:planned` → `agent:review`.
 
@@ -41,7 +41,7 @@ The issue's label picks the mode: `agent:planned` → **Implement**, `agent:chan
 4. Address each finding. Answer every one in `D/reply-<r>.md` with what changed.
    If you disagree, give your reasoning and leave the code alone; the reviewer decides or escalates.
 5. Validate as in Implement step 5. Commit and push (never force).
-6. If the acceptance criteria, validation or deviations changed, update `D/pr-body.md` and run `gh pr edit <P> --body-file D/pr-body.md`.
+6. If the acceptance criteria, validation or deviations changed, update `D/pr-body.md` and run `fgj pr edit <P> --body-file D/pr-body.md`.
 7. Move `agent:changes` → `agent:review`.
 
 End with a two-line summary and the `<loop-friction>` block.

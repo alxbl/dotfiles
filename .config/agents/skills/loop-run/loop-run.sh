@@ -40,8 +40,8 @@ claim() {
     [[ -n $ITEM ]] || return 1
   fi
   echo "$REPO#$ITEM" >"$LOOP_STATE/slot-$SLOT.item"
-  gh label create "loop:$SLOT" --color BFD4F2 --description "Held by agent loop slot $SLOT" --force >/dev/null
-  gh issue edit "$ITEM" --add-label agent:wip --add-label "loop:$SLOT" >/dev/null
+  fgj label create "loop:$SLOT" --color BFD4F2 --description "Held by agent loop slot $SLOT" --force >/dev/null
+  fgj issue edit "$ITEM" --add-label agent:wip --add-label "loop:$SLOT" >/dev/null
   local blocked; blocked="$(item_dir "$ITEM")/blocked.md"
   [[ ! -f $blocked ]] || printf '\n## %s resumed at %s\nSections above are resolved history, not instructions. The human'"'"'s answer, if any, is in notes.md. Trust the worktree and git log over their state descriptions.\n' \
     "$(date -Is)" "$(item_state "$ITEM")" >>"$blocked"
@@ -51,7 +51,7 @@ claim() {
 
 release() {
   [[ -n $ITEM ]] || return 0
-  gh issue edit "$ITEM" --remove-label agent:wip --remove-label "loop:$SLOT" >/dev/null || true
+  fgj issue edit "$ITEM" --remove-label agent:wip --remove-label "loop:$SLOT" >/dev/null || true
   echo "$ITEM $SLOT $RESULT" >"$RSTATE/results/$ITEM-$(date +%s)"
   rm -f "$LOOP_STATE/slot-$SLOT.item"
   ledger "$ITEM" "$SLOT" end "$RESULT"

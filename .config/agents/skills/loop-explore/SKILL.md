@@ -1,6 +1,6 @@
 ---
 name: loop-explore
-description: Agent-loop explore role. Turns a GitHub issue's goal statement into a high-level spec with a feasibility analysis. Invoke as /loop-explore <issue>.
+description: Agent-loop explore role. Turns a Forgejo issue's goal statement into a high-level spec with a feasibility analysis. Invoke as /loop-explore <issue>.
 argument-hint: <issue-number>
 disable-model-invocation: true
 ---

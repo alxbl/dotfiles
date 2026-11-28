@@ -5,7 +5,7 @@ description: Use fgj, the gh-compatible CLI for Forgejo, for issues, pull reques
 
 # fgj
 
-`fgj` is `gh` for Forgejo: same commands, flags, `--json` field names, `--jq` and exit codes wherever Forgejo allows. A repository on `github.com` uses `gh`; anything on a Forgejo host uses `fgj`. Never point `gh` at a Forgejo host.
+`fgj` is `gh` for Forgejo: same commands, flags, `--json` field names, `--jq` and exit codes wherever Forgejo allows. My repositories live on code.segfault.me and use `fgj`; `gh` is only for third-party repositories on `github.com`. Never point `gh` at a Forgejo host.
 
 Source of truth: `fgj --help`, `fgj <command> --help` (flags Forgejo cannot honour are listed there and exit 3) and `README.agent.md` in `code.segfault.me/alxbl/fgj`. Read them instead of trusting this summary for flags. The installed binary can lag the source: check `fgj --version` before relying on a new flag, and never judge a behaviour from a stale build.
 

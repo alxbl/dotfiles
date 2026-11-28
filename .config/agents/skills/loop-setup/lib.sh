@@ -1,5 +1,5 @@
 # Shared helpers for the agent loop scripts. Source it; do not execute.
-# Assumes the current directory is the root of an enrolled repo and `gh` is authenticated.
+# Assumes the current directory is the root of an enrolled repo and `fgj` is authenticated.
 
 LOOP_STATE="${LOOP_STATE:-$HOME/.local/state/agent-loop}"
 LOOP_USER_CONFIG="${LOOP_USER_CONFIG:-$HOME/.config/agents/loop.md}"
@@ -118,7 +118,7 @@ repo_wip() {
   if [[ -n $r ]] && (( r < u )); then echo "$r"; else echo "$u"; fi
 }
 
-repo_slug() { gh repo view --json nameWithOwner | jq -r .nameWithOwner; }
+repo_slug() { fgj repo view --json nameWithOwner | jq -r .nameWithOwner; }
 
 # Print the root of the main checkout of the current repo.
 repo_root() { dirname "$(realpath "$(git rev-parse --git-common-dir)")"; }
@@ -165,14 +165,14 @@ free_slots() {
   echo "$free"
 }
 
-# Print the GitHub user ids whose issues and comments the loop may act on, comma-separated.
+# Print the Forgejo user ids whose issues and comments the loop may act on, comma-separated.
 # Only the user config is read: a repo must not be able to widen its own trust.
 trusted_ids() { fm_get "$LOOP_USER_CONFIG" trusted_user_ids | tr -d '[:space:]'; }
 
 # Succeed if the user config names at least one trusted user id; otherwise explain and fail.
 require_trusted() { [[ -n $(trusted_ids) ]] || { echo "trusted_user_ids is not set in $LOOP_USER_CONFIG" >&2; return 1; }; }
 
-# Read a GitHub REST object or array on stdin; keep the entries whose .user is a trusted
+# Read a Forgejo REST object or array on stdin; keep the entries whose .user is a trusted
 # human account. Matches the immutable numeric id and the account type, never the login.
 trusted_only() {
   jq --argjson ids "[$(trusted_ids)]" 'map(select(.user.type == "User" and (.user.id as $i | $ids | index($i))))'
@@ -180,7 +180,7 @@ trusted_only() {
 
 # Print open issues (not PRs) opened by a trusted user, as JSON: number, labels, createdAt.
 list_issues() {
-  gh api --paginate 'repos/{owner}/{repo}/issues?state=open&per_page=100' | jq -s 'add // []' |
+  fgj api --paginate 'repos/{owner}/{repo}/issues?state=open&per_page=100' | jq -s 'add // []' |
     jq 'map(select(.pull_request | not))' | trusted_only |
     jq 'map({number, labels, createdAt: .created_at})'
 }
@@ -208,14 +208,14 @@ block_item() {
   mkdir -p "$d"
   printf '## %s loop:%s blocked this item\nat-round=%s\n**Needed:** %s\n**Resume:** %s\n\n' \
     "$(date -Is)" "$2" "$(find "$d" -maxdepth 1 -name 'review-*.md' | wc -l)" "$4" "$5" >>"$d/blocked.md"
-  gh issue edit "$1" --add-label agent:blocked --remove-label "$3" >/dev/null
+  fgj issue edit "$1" --add-label agent:blocked --remove-label "$3" >/dev/null
   ledger "$1" "$2" blocked "$3"
 }
 
 # Print the state label of issue N (see LOOP_STATES), or nothing.
 item_state() {
   local labels s
-  labels=$(gh issue view "$1" --json labels | jq -r '.labels[].name')
+  labels=$(fgj issue view "$1" --json labels | jq -r '.labels[].name')
   for s in agent:blocked agent:human-review agent:changes agent:review agent:planned agent:explored agent:explore; do
     grep -qxF "$s" <<<"$labels" && { echo "$s"; return; }
   done

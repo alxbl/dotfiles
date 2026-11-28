@@ -1,6 +1,6 @@
 ---
 name: loop-orchestrate
-description: Autonomous agent-loop orchestrator for the current repo. Long-polls GitHub for eligible issues, dispatches each to a loop within the user-wide WIP limit, and tracks finished loops. Keeps its own context minimal. Invoke as /loop-orchestrate.
+description: Autonomous agent-loop orchestrator for the current repo. Long-polls Forgejo for eligible issues, dispatches each to a loop within the user-wide WIP limit, and tracks finished loops. Keeps its own context minimal. Invoke as /loop-orchestrate.
 disable-model-invocation: true
 model: sonnet
 ---
@@ -24,7 +24,7 @@ You are a dispatcher. All work happens in loops; your job is to start them and k
    | Event | Action |
    |---|---|
    | `dispatch <N>` | One Bash call per event with literal values (no `for` loops, `$PWD` or other expansions; a compound command is refused under dontAsk). Start the loop and do not wait: in tmux, `tmux new-window -d -n loop-<N> -c <repo-root> '~/.config/agents/skills/loop-run/loop-run.sh <N>'`; otherwise `setsid -f ~/.config/agents/skills/loop-run/loop-run.sh <N> >/dev/null 2>&1`. |
-   | `done <N> human-review` | PushNotification: `#<N> ready for your review: https://github.com/<owner>/<repo>/issues/<N>`. |
+   | `done <N> human-review` | PushNotification: `#<N> ready for your review: https://code.segfault.me/<owner>/<repo>/issues/<N>`. |
    | `done <N> blocked` | PushNotification: `#<N> blocked, needs you: <repo-root>/.agents/work/<N>/blocked.md`. |
    | `done <N> error` | One line. The loop blocks the item itself on a repeated failure. |
    | `stale <N> <slot>` | Run `~/.config/agents/skills/loop-orchestrate/requeue.sh <N> <slot>`. It requeues the item the first time (output `requeued`) and blocks it the second (`blocked`, then notify like `done <N> blocked`). |

@@ -2,7 +2,7 @@
 # Create or update the agent loop labels in the current repo. Idempotent.
 set -euo pipefail
 while IFS='|' read -r name color desc; do
-  gh label create "$name" --color "$color" --description "$desc" --force >/dev/null
+  fgj label create "$name" --color "$color" --description "$desc" --force >/dev/null
   echo "$name"
 done <<'EOF'
 agent:explore|C5DEF5|Approved for the agent loop; needs a spec

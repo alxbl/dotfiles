@@ -1,6 +1,6 @@
 ---
 name: loop-review
-description: Agent-loop reviewer role. Light rule-compliance check of the PR for a GitHub issue; passes it to the human or asks the contributor for changes. Invoke as /loop-review <issue>.
+description: Agent-loop reviewer role. Light rule-compliance check of the PR for a Forgejo issue; passes it to the human or asks the contributor for changes. Invoke as /loop-review <issue>.
 argument-hint: <issue-number>
 disable-model-invocation: true
 ---
@@ -14,13 +14,13 @@ Read `~/.config/agents/skills/loop-setup/PROTOCOL.md` first. It defines labels, 
 This is a compliance check, not a deep code review. The human does the final review.
 
 ## Limits
-- Read only on the code: never push, approve, merge or close. You write only `D/review-<r>.md`. Post nothing on GitHub.
+- Read only on the code: never push, approve, merge or close. You write only `D/review-<r>.md`. Post nothing on Forgejo.
 - Flag only concrete violations of the checks below, each with `file:line` and the rule it breaks.
 - Do not add requirements the spec and rules don't state. Do not nitpick style the rules don't cover.
 
 ## Steps
 1. Check the issue has `agent:review`. The PR number is in `D/pr`; missing → block.
-2. Gather: `D/spec.md`, `D/plan.md`, the PR body as posted (`~/.config/agents/skills/loop-setup/trusted.sh` `issue <P>`) and its comments (`comments <P>`), `gh pr diff <P>`, `gh pr checks <P>`, earlier `D/review-*.md` and the contributor's `D/reply-*.md`,
+2. Gather: `D/spec.md`, `D/plan.md`, the PR body as posted (`~/.config/agents/skills/loop-setup/trusted.sh` `issue <P>`) and its comments (`comments <P>`), `fgj pr diff <P>`, `fgj pr checks <P>`, earlier `D/review-*.md` and the contributor's `D/reply-*.md`,
    `.agents/loop.md` (including `review.extra`), `CLAUDE.md` and the docs it links, and the user rules.
 3. Check:
    - [ ] Every acceptance criterion is met, and the PR shows how it was verified.
@@ -29,7 +29,7 @@ This is a compliance check, not a deep code review. The human does the final rev
    - [ ] User rules: tests added, docstrings state purpose only, comments rare and high-signal, simplest change.
    - [ ] Nothing exceeds the environment access in `.agents/loop.md`. No secrets or generated credentials committed.
    - [ ] Commits and PR follow the convention, the PR says `Closes #<N>`, and nothing contains a session ID or session URL.
-   - [ ] `validate` commands pass; CI is green if the repo has CI. The PR's checkout is `.worktrees/<branch>` (branch: `gh pr view <P> --json headRefName`). Run each command against it by path (for example `python3 -m unittest discover -s .worktrees/<branch>/tests`; adapt paths to the repo's `validate` commands); you cannot `cd`. If it cannot be run that way, leave the box unchecked, say why, and rely on the PR body; that alone is not a finding.
+   - [ ] `validate` commands pass; CI is green if the repo has CI. The PR's checkout is `.worktrees/<branch>` (branch: `fgj pr view <P> --json headRefName`). Run each command against it by path (for example `python3 -m unittest discover -s .worktrees/<branch>/tests`; adapt paths to the repo's `validate` commands); you cannot `cd`. If it cannot be run that way, leave the box unchecked, say why, and rely on the PR body; that alone is not a finding.
    - [ ] Every finding from the previous round is fixed or answered convincingly.
 4. Round number `r` = number of earlier `D/review-*.md` files + 1.
    If a finding would repeat unchanged from the previous round after a reasoned reply, do not post it again: block and summarize both positions.

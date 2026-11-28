@@ -1,6 +1,6 @@
 ---
 name: loop-eval
-description: Agent-loop eval role. Rates a GitHub issue's complexity and security impact so the loop can pick a model for each later role. Invoke as /loop-eval <issue>.
+description: Agent-loop eval role. Rates a Forgejo issue's complexity and security impact so the loop can pick a model for each later role. Invoke as /loop-eval <issue>.
 argument-hint: <issue-number>
 disable-model-invocation: true
 ---

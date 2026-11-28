@@ -1,6 +1,6 @@
 ---
 name: loop-plan
-description: Agent-loop plan role. Turns a spec'd GitHub issue into an implementation plan the contributor can follow. Invoke as /loop-plan <issue>.
+description: Agent-loop plan role. Turns a spec'd Forgejo issue into an implementation plan the contributor can follow. Invoke as /loop-plan <issue>.
 argument-hint: <issue-number>
 disable-model-invocation: true
 ---
